@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Backend Gemini Scorer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "gemini-scorer-collection"
+  },
+  "item": [
+    {
+      "name": "POST /offer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AI Outreach Automation\",\n  \"value_props\": [\"24/7 outreach\", \"6x more meetings\"],\n  \"ideal_use_cases\": [\"B2B SaaS mid-market\"]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/offer", "host": ["{{baseUrl}}"], "path": ["offer"] }
+      }
+    },
+    {
+      "name": "POST /leads/upload",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "sample_leads.csv"
+            }
+          ]
+        },
+        "url": { "raw": "{{baseUrl}}/leads/upload", "host": ["{{baseUrl}}"], "path": ["leads", "upload"] }
+      }
+    },
+    {
+      "name": "POST /score",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/score", "host": ["{{baseUrl}}"], "path": ["score"] }
+      }
+    },
+    {
+      "name": "GET /score/results",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/score/results", "host": ["{{baseUrl}}"], "path": ["score", "results"] }
+      }
+    },
+    {
+      "name": "GET /score/export",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/score/export", "host": ["{{baseUrl}}"], "path": ["score", "export"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ]
+}
