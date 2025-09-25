@@ -1,5 +1,2 @@
-// api/index.js
-const serverless = require('serverless-http');
-const app = require('../server');
-
-module.exports = serverless(app);
+const app = require("../server");
+export default app;
