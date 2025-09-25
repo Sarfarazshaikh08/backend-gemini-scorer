@@ -37,7 +37,7 @@ The result is a **lead score (0–100)** with reasoning for decision-making.
 
 ### 1. Clone Repo
 ```bash
-git clone https://github.com/your-username/backend-gemini-scorer.git
+git clone https://github.com/Sarfarazshaikh08/backend-gemini-scorer.git
 cd backend-gemini-scorer
 ```
 ### 2. Install Dependencies
